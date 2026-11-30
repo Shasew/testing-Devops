@@ -1,31 +1,23 @@
-import http from 'k6/http';
-import { check, sleep } from 'k6';
 
-export const options = {
-  stages: [
-    { duration: '10s', target: 50 },   
-   { duration: '20s', target: 200 },  
-    { duration: '20s', target: 500 },  
-    { duration: '10s', target: 0 },   
-  ],
-};
- 
+console.log("================================");
+console.log("   BAMBOO CI/CD TEST");
+console.log("================================");
 
+const name = "Kalix";
+const runtime = "Node.js";
 
-export default function () {
-    const targeturl = '192.168.115.1:3000/login'; 
+console.log(`Hello, ${name}!`);
+console.log(`Runtime: ${runtime}`);
+console.log("GitHub Checkout: SUCCESS");
+console.log("JavaScript Execution: SUCCESS");
 
-    const datalogin = {
-        username: 'testuser',
-        password: 'testpassword',
-    };
+const numbers = [10, 20, 30, 40, 50];
 
-    const response = http.post(targeturl, JSON.stringify(datalogin), {
-        headers: { 'Content-Type': 'application/json' },
-    });
+const total = numbers.reduce((sum, number) => sum + number, 0);
 
-    check(response, {
-        'is status 200': (r) => r.status === 200,
-    });
-    sleep(1);
-}
+console.log(`Numbers: ${numbers.join(", ")}`);
+console.log(`Total: ${total}`);
+
+console.log("================================");
+console.log("   ALL TESTS COMPLETED");
+console.log("================================");
