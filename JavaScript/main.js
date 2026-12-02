@@ -1,23 +1,37 @@
 
 console.log("================================");
-console.log("   BAMBOO CI/CD TEST");
+console.log("       BAMBOO CI/CD TEST");
 console.log("================================");
 
-const name = "Kalix";
-const runtime = "Node.js";
+// Simulate application data
+const students = [
+    { name: "Kalix", score: 90 },
+    { name: "Alex", score: 85 },
+    { name: "Daniel", score: 75 }
+];
 
-console.log(`Hello, ${name}!`);
-console.log(`Runtime: ${runtime}`);
-console.log("GitHub Checkout: SUCCESS");
-console.log("JavaScript Execution: SUCCESS");
+// Calculate average score
+const totalScore = students.reduce(
+    (total, student) => total + student.score, 0
+);
 
-const numbers = [10, 20, 30, 40, 50];
+const average = totalScore / students.length;
 
-const total = numbers.reduce((sum, number) => sum + number, 0);
+// Display results
+console.log("\nStudent Results:");
 
-console.log(`Numbers: ${numbers.join(", ")}`);
-console.log(`Total: ${total}`);
+students.forEach((student) => {
+    console.log(`${student.name}: ${student.score}`);
+});
 
-console.log("================================");
-console.log("   ALL TESTS COMPLETED");
+console.log("\nAverage Score:", average);
+
+// Basic validation
+if (average >= 80) {
+    console.log("RESULT: PASSED");
+} else {
+    console.log("RESULT: FAILED");
+}
+
+console.log("\nGitHub Push Trigger Test: SUCCESS");
 console.log("================================");
